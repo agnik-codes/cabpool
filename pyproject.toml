@@ -1,20 +1,13 @@
 [project]
 name = "cabpool"
 version = "0.1.0"
-description = "Add your description here"
+description = "CabPool: cab sharing for BITS Pilani students"
 readme = "README.md"
 authors = [
     { name = "agnik-codes", email = "agnikroy44@gmail.com" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.12"
 dependencies = [
     "django>=6.1.4",
     "python-dotenv>=1.2.4",
 ]
-
-[project.scripts]
-cabpool = "cabpool:main"
-
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
