@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My cab | CabPool{% endblock %}
+{% block content %}
+<h1>My cab</h1>
+<section class="card">
+  <h2>{{ ride.cab.destination.name }}</h2>
+  <p class="muted">{{ ride.cab.date|date:"D, j M Y" }}, {{ ride.cab.get_time_slot_display }}</p>
+  <p>Driver: {{ ride.cab.driver_name }}, {{ ride.cab.driver_phone }}</p>
+  <p>Your share: ₹{{ ride.fare_share }}</p>
+  <table>
+    <tr><th>Cabmate</th><th>Phone</th></tr>
+    {% for mate in cabmates %}
+    <tr>
+      <td>{{ mate.student.get_full_name|default:mate.student.email }}</td>
+      <td>{{ mate.student.student_profile.phone }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">You have this cab to yourself.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

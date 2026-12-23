@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Trips | CabPool{% endblock %}
+{% block content %}
+<h1>Upcoming trips</h1>
+{% for trip in trips %}
+<section class="card">
+  <h2>{{ trip.destination }}</h2>
+  <p class="muted">{{ trip.date|date:"D, j M Y" }}, {{ trip.time_slot }}</p>
+  <p>{{ trip.waiting }} waiting</p>
+  <ul class="cabs">
+    {% for cab in trip.cabs %}
+    <li>{{ cab.driver_name }}
+      <span class="tag">{% if cab.status == "OPEN" %}{{ cab.seats }} seat{{ cab.seats|pluralize }} free{% else %}{{ cab.filled }}/{{ cab.seats }} filled, dispatched{% endif %}</span>
+    </li>
+    {% empty %}
+    <li class="muted">No cab yet. Requests stay in the queue until one is added.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% empty %}
+<p class="muted">No upcoming trips yet.</p>
+{% endfor %}
+{% endblock %}

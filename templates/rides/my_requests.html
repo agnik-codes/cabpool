@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}My requests | CabPool{% endblock %}
+{% block content %}
+<h1>My requests</h1>
+{% for ride in rides %}
+<section class="card">
+  <h2>{{ ride.destination.name }} <span class="tag">{{ ride.get_status_display }}</span></h2>
+  <p class="muted">{{ ride.date|date:"D, j M Y" }}, {{ ride.get_time_slot_display }}</p>
+  {% if ride.status == "WAITING" %}
+    {% if ride.position %}
+    <p>You are {{ ride.position|ordinal }} of {{ ride.queue_length }}</p>
+    {% else %}
+    <p class="muted">This trip's date has passed.</p>
+    {% endif %}
+    <div class="actions">
+      <a class="button" href="{% url 'edit_request' ride.pk %}">Edit</a>
+      <form method="post" action="{% url 'cancel_request' ride.pk %}">
+        {% csrf_token %}
+        <button class="danger" type="submit">Cancel</button>
+      </form>
+    </div>
+  {% elif ride.status == "ASSIGNED" %}
+    <a class="button" href="{% url 'my_cab' ride.pk %}">View my cab</a>
+  {% endif %}
+</section>
+{% empty %}
+<p class="muted">You haven't requested a ride yet. <a href="{% url 'new_request' %}">Request one</a></p>
+{% endfor %}
+{% endblock %}
