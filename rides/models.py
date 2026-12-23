@@ -38,11 +38,18 @@ class StudentProfile(models.Model):
     )
     phone = models.CharField(max_length=10, validators=[phone_validator])
     hostel = models.CharField(max_length=50)
+    joining_year = models.PositiveSmallIntegerField(
+        null=True, blank=True, editable=False
+    )
 
     def __str__(self):
         return self.user.email
 
-    def joining_year(self):
+    def save(self, *args, **kwargs):
+        self.joining_year = self.joining_year_from_email()
+        super().save(*args, **kwargs)
+
+    def joining_year_from_email(self):
         local_part = self.user.email.split("@")[0]
         year_str = local_part[1:5]
         if year_str.isdigit():
@@ -50,7 +57,7 @@ class StudentProfile(models.Model):
         return None
 
     def current_year(self):
-        joined = self.joining_year()
+        joined = self.joining_year or self.joining_year_from_email()
         if joined is None:
             return None
         today = timezone.localdate()
@@ -79,6 +86,7 @@ class Cab(models.Model):
 
     class Meta:
         ordering = ["date"]
+        permissions = [("dispatch_cab", "Can dispatch cabs")]
         constraints = [
             models.CheckConstraint(
                 condition=Q(seats__gt=0), name="check_positive_seats"
