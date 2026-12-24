@@ -1,0 +1,14 @@
+{% autoescape off %}Hi {{ ride.student.first_name|default:"there" }},
+
+Your cab is confirmed.
+
+Trip: {{ cab.destination.name }}, {{ cab.date|date:"D, j M Y" }}, {{ cab.get_time_slot_display }}
+Driver: {{ cab.driver_name }}, {{ cab.driver_phone }}
+Your share: Rs {{ ride.fare_share }}
+
+{% if cabmates %}Your cabmates:
+{% for mate in cabmates %}- {{ mate.student.get_full_name|default:mate.student.email }}, {{ mate.student.student_profile.phone }}
+{% endfor %}{% else %}You have this cab to yourself.
+{% endif %}
+Have a safe trip!
+CabPool{% endautoescape %}
