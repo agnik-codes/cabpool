@@ -1,0 +1,9 @@
+{% extends "rides/panel/base.html" %}
+{% block panel %}
+<h1>{{ title }}</h1>
+<form class="card stack" method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

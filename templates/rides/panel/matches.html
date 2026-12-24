@@ -1,0 +1,26 @@
+{% extends "rides/panel/base.html" %}
+{% block panel %}
+<h1>Find matches</h1>
+<p class="muted">Who would get a seat if each cab left right now. Nothing is assigned until you click Dispatch. Two cabs for the same trip show the same students, because either could leave first.</p>
+{% for cab in cabs %}
+<section class="card">
+  <h2>{{ cab.destination.name }} <span class="tag">{{ cab.matches|length }}/{{ cab.seats }} seats</span></h2>
+  <p class="muted">{{ cab.date|date:"D, j M Y" }}, {{ cab.get_time_slot_display }}. Driver: {{ cab.driver_name }}</p>
+  {% if cab.matches %}
+  <ol>
+    {% for ride in cab.matches %}
+    <li>{{ ride.student.get_full_name|default:ride.student.email }} <span class="muted">joined {{ ride.student.student_profile.joining_year|default:"unknown" }}</span></li>
+    {% endfor %}
+  </ol>
+  <form method="post" action="{% url 'cab_dispatch' cab.pk %}">
+    {% csrf_token %}
+    <button type="submit">Dispatch</button>
+  </form>
+  {% else %}
+  <p>Nobody is waiting for this trip.</p>
+  {% endif %}
+</section>
+{% empty %}
+<p class="muted">No open cabs. <a href="{% url 'cab_add' %}">Add one</a></p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Coordinator panel | CabPool{% endblock %}
+{% block content %}
+<nav class="tabs">
+  <a href="{% url 'dashboard' %}">Dashboard</a>
+  <a href="{% url 'matches' %}">Find matches</a>
+  <a href="{% url 'cab_list' %}">Cabs</a>
+  <a href="{% url 'destination_list' %}">Destinations</a>
+</nav>
+{% block panel %}{% endblock %}
+{% endblock %}

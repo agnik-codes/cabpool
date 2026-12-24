@@ -25,3 +25,9 @@ button, .button { display: inline-block; padding: 8px 14px; font: inherit; color
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dbe1e7; }
 .cabs { list-style: none; padding: 0; margin: 8px 0 0; }
+input[type=checkbox] { width: auto; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stats strong { display: block; font-size: 1.6rem; }
+.actions { flex-wrap: wrap; margin-top: 10px; }
+.wide { overflow-x: auto; }

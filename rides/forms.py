@@ -1,7 +1,8 @@
 from django import forms
+from django.db.models import Q
 from django.utils import timezone
 
-from .models import Destination, RideRequest, StudentProfile
+from .models import Cab, Destination, RideRequest, StudentProfile
 
 DUPLICATE_MESSAGE = "You already have a waiting request for this trip."
 
@@ -37,3 +38,35 @@ class RideRequestForm(forms.ModelForm):
             if duplicates.exists():
                 self.add_error("time_slot", DUPLICATE_MESSAGE)
         return cleaned
+
+
+class DestinationForm(forms.ModelForm):
+    class Meta:
+        model = Destination
+        fields = ["name", "served"]
+
+
+class CabForm(forms.ModelForm):
+    seats = forms.IntegerField(min_value=1)
+    fare = forms.DecimalField(min_value=0, max_digits=10, decimal_places=2)
+
+    class Meta:
+        model = Cab
+        fields = [
+            "destination",
+            "date",
+            "time_slot",
+            "seats",
+            "fare",
+            "driver_name",
+            "driver_phone",
+        ]
+        widgets = {"date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Served destinations, plus the one this cab already has when editing.
+        self.fields["destination"].queryset = Destination.objects.filter(
+            Q(served=True) | Q(pk=self.instance.destination_id)
+        )
+        self.fields["date"].widget.attrs["min"] = timezone.localdate().isoformat()

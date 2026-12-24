@@ -1,0 +1,12 @@
+{% extends "rides/panel/base.html" %}
+{% block panel %}
+<h1>Remove this?</h1>
+<section class="card">
+  <p>{{ object }}</p>
+  <form class="actions" method="post">
+    {% csrf_token %}
+    <button class="danger" type="submit">Remove</button>
+    <a class="button" href="{% url back %}">Keep it</a>
+  </form>
+</section>
+{% endblock %}

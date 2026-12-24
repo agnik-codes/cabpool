@@ -14,6 +14,7 @@
       <a href="{% url 'my_requests' %}">My requests</a>
       <a href="{% url 'new_request' %}">Request a ride</a>
       <a href="{% url 'profile' %}">Profile</a>
+      {% if perms.rides.dispatch_cab %}<a href="{% url 'dashboard' %}">Coordinator panel</a>{% endif %}
     </nav>
     <form method="post" action="{% url 'account_logout' %}">
       {% csrf_token %}

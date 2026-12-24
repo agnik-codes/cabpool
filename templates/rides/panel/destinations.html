@@ -1,0 +1,16 @@
+{% extends "rides/panel/base.html" %}
+{% block panel %}
+<h1>Destinations</h1>
+<p><a class="button" href="{% url 'destination_add' %}">Add a destination</a></p>
+{% for destination in destinations %}
+<section class="card">
+  <h2>{{ destination.name }} <span class="tag">{% if destination.served %}Served{% else %}Not served{% endif %}</span></h2>
+  <div class="actions">
+    <a class="button" href="{% url 'destination_edit' destination.pk %}">Edit</a>
+    <a class="button danger" href="{% url 'destination_delete' destination.pk %}">Remove</a>
+  </div>
+</section>
+{% empty %}
+<p class="muted">No destinations yet.</p>
+{% endfor %}
+{% endblock %}
