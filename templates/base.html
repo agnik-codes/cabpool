@@ -9,6 +9,7 @@
 <body>
   <header class="bar">
     <a class="brand" href="{% url 'home' %}">CabPool</a>
+    {% if user.is_authenticated %}
     <nav>
       <a href="{% url 'home' %}">Trips</a>
       <a href="{% url 'my_requests' %}">My requests</a>
@@ -20,10 +21,12 @@
       {% csrf_token %}
       <button class="quiet" type="submit">Sign out</button>
     </form>
+    {% endif %}
   </header>
   <main>
     {% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="muted"><a href="{% url 'privacy' %}">Privacy</a></footer>
 </body>
 </html>

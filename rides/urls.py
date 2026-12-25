@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import panel, views
 
@@ -10,6 +11,11 @@ urlpatterns = [
     path("requests/<int:pk>/edit/", views.edit_request, name="edit_request"),
     path("requests/<int:pk>/cancel/", views.cancel_request, name="cancel_request"),
     path("requests/<int:pk>/cab/", views.my_cab, name="my_cab"),
+    path(
+        "privacy/",
+        TemplateView.as_view(template_name="rides/privacy.html"),
+        name="privacy",
+    ),
     # Coordinator panel
     path("panel/", panel.dashboard, name="dashboard"),
     path("panel/matches/", panel.matches, name="matches"),

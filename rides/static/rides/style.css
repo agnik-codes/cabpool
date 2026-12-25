@@ -31,3 +31,4 @@ input[type=checkbox] { width: auto; }
 .stats strong { display: block; font-size: 1.6rem; }
 .actions { flex-wrap: wrap; margin-top: 10px; }
 .wide { overflow-x: auto; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 20px 24px; }
