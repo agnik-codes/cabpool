@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -30,7 +31,17 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = []
+# Render fills in RENDER_EXTERNAL_HOSTNAME by itself, e.g. cabpool.onrender.com
+LIVE_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+ALLOWED_HOSTS = [LIVE_HOST] if LIVE_HOST else []
+
+if not DEBUG:
+    # The host handles HTTPS and forwards plain HTTP, so trust the header it sets.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 60 * 60 * 24
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -52,6 +63,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -88,14 +100,20 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        # SQLite has no row locks, so let only one writing transaction in at a time.
-        'OPTIONS': {'transaction_mode': 'IMMEDIATE'},
+if os.environ.get("DATABASE_URL"):
+    # PostgreSQL on the live site
+    DATABASES = {
+        "default": dj_database_url.config(conn_max_age=600, conn_health_checks=True)
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+            # SQLite has no row locks, so let only one writing transaction in at a time.
+            "OPTIONS": {"transaction_mode": "IMMEDIATE"},
+        }
+    }
 
 
 # Password validation
@@ -133,24 +151,26 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+if not DEBUG:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        },
+    }
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-# Real emails when EMAIL_HOST is set in the environment, the terminal otherwise.
-if os.environ.get("EMAIL_HOST"):
+# Real emails when BREVO_API_KEY is set, printed in the terminal otherwise.
+if os.environ.get("BREVO_API_KEY"):
     MAILERS = {
         "default": {
-            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-            "OPTIONS": {
-                "host": os.environ["EMAIL_HOST"],
-                "port": int(os.environ.get("EMAIL_PORT") or 587),
-                "username": os.environ["EMAIL_HOST_USER"],
-                "password": os.environ["EMAIL_HOST_PASSWORD"],
-                "use_tls": True,
-                "timeout": 10,
-            },
+            "BACKEND": "rides.brevo.BrevoEmailBackend",
+            "OPTIONS": {"api_key": os.environ["BREVO_API_KEY"]},
         },
     }
 else:

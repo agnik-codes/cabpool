@@ -1,16 +1,20 @@
 import logging
-import smtplib
 
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
 
+# Made-up students from load_sample_data. Nobody can receive mail at this domain.
+SAMPLE_DOMAIN = "@example.com"
+
 
 def email_passengers(cab, passengers):
     """Email every passenger their cab details. Returns the addresses that failed."""
     failed = []
     for ride in passengers:
+        if ride.student.email.endswith(SAMPLE_DOMAIN):
+            continue
         body = render_to_string(
             "rides/dispatch_email.txt",
             {
@@ -26,7 +30,7 @@ def email_passengers(cab, passengers):
         )
         try:
             message.send()
-        except (smtplib.SMTPException, OSError):
+        except OSError:
             # One bad address must not stop the other passengers' emails.
             logger.exception("Dispatch email failed for request %s", ride.pk)
             failed.append(ride.student.email)
