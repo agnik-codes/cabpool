@@ -10,9 +10,13 @@ SAMPLE_DOMAIN = "@example.com"
 
 
 def email_passengers(cab, passengers):
-    """Email every passenger their cab details. Returns the addresses that failed."""
+    """Email every passenger their cab details. Returns who could not be emailed."""
     failed = []
     for ride in passengers:
+        if not ride.student.email:
+            # Django silently skips an empty address, so report it ourselves.
+            failed.append(ride.student.username)
+            continue
         if ride.student.email.endswith(SAMPLE_DOMAIN):
             continue
         body = render_to_string(
