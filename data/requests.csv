@@ -1,0 +1,15 @@
+email,first_name,last_name,phone,hostel,destination,date,time_slot
+f20260101@example.com,Aarav,Sample,9000000001,Ram,Jaipur,2027-01-15,MORNING
+f20240102@example.com,Diya,Sample,9000000002,Meera,Jaipur,2027-01-15,MORNING
+f20250103@example.com,Kabir,Sample,9000000003,Krishna,Jaipur,2027-01-15,MORNING
+f20210104@example.com,Isha,Sample,9000000004,Meera,Jaipur,2027-01-15,MORNING
+f20240105@example.com,Rohan,Sample,9000000005,Budh,Jaipur,2027-01-15,MORNING
+f20230106@example.com,Tara,Sample,9000000006,Meera,Jaipur,2027-01-15,MORNING
+f20260107@example.com,Vihaan,Sample,9000000007,Ram,Jaipur,2027-01-15,MORNING
+f20250103@example.com,Kabir,Sample,9000000003,Krishna,New Delhi,2027-01-16,NIGHT
+f20230106@example.com,Tara,Sample,9000000006,Meera,New Delhi,2027-01-16,NIGHT
+f20260101@example.com,Aarav,Sample,9000000001,Ram,Loharu,2027-01-18,AFTERNOON
+f20240102@example.com,Diya,Sample,9000000002,Meera,Loharu,2027-01-18,AFTERNOON
+f20240105@example.com,Rohan,Sample,9000000005,Budh,Loharu,2027-01-18,AFTERNOON
+f20260107@example.com,Vihaan,Sample,9000000007,Ram,Loharu,2027-01-22,EVENING
+f20210104@example.com,Isha,Sample,9000000004,Meera,Loharu,2027-01-22,EVENING
